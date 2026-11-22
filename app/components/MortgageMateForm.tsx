@@ -39,9 +39,9 @@ const FacebookIcon = () => (
   </svg>
 );
 
-const ProductReviewIcon = () => (
-  <svg className="w-3.5 h-3.5 shrink-0 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+const CustomerRatingIcon = () => (
+  <svg className="w-3.5 h-3.5 shrink-0 text-[#10A3EB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
 );
 
@@ -621,11 +621,11 @@ export function MortgageMateForm({
 
             {/* Rating Badges Section */}
             <div className="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100">
-              {/* ProductReview */}
+              {/* Customer Rating */}
               <div className="flex flex-col items-start gap-1 pr-2 border-r border-slate-100">
                 <div className="flex items-center gap-1">
-                  <ProductReviewIcon />
-                  <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider leading-none">Product Review</span>
+                  <CustomerRatingIcon />
+                  <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider leading-none">Customer Rating</span>
                 </div>
                 <div className="flex items-center gap-1 mt-0.5">
                   <div className="flex gap-0.5">
@@ -635,7 +635,7 @@ export function MortgageMateForm({
                   </div>
                 </div>
                 <p className="text-[10px] text-slate-550 font-semibold leading-tight mt-0.5">
-                  <strong className="text-slate-800 font-bold">4.9</strong>/5 (230+ Reviews)
+                  <strong className="text-slate-800 font-bold">4.9</strong>/5 (500+ families)
                 </p>
               </div>
 
@@ -653,7 +653,7 @@ export function MortgageMateForm({
                   </div>
                 </div>
                 <p className="text-[10px] text-slate-550 font-semibold leading-tight mt-0.5">
-                  <strong className="text-slate-800 font-bold">5.0</strong>/5 (230+ Reviews)
+                  <strong className="text-slate-800 font-bold">5.0</strong>/5 (15+ Reviews)
                 </p>
               </div>
 
@@ -671,7 +671,7 @@ export function MortgageMateForm({
                   </div>
                 </div>
                 <p className="text-[10px] text-slate-550 font-semibold leading-tight mt-0.5">
-                  <strong className="text-slate-800 font-bold">4.9</strong>/5 (100+ Reviews)
+                  <strong className="text-slate-800 font-bold">5.0</strong>/5 (100+ Reviews)
                 </p>
               </div>
             </div>
