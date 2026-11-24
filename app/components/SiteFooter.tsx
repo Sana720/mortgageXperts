@@ -68,14 +68,18 @@ const YoutubeIcon = () => (
 
 export function SiteFooter({ 
   settings = {}, 
-  noNavigation = false 
+  noNavigation = false,
+  hideContactInfo = false
 }: { 
   settings?: Record<string, string>; 
   noNavigation?: boolean; 
+  hideContactInfo?: boolean;
 }) {
   const { openModal } = useOnboardingModal();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const shouldHideContact = hideContactInfo || noNavigation;
 
   const phoneVal = settings.header_phone || "0450 240 757";
   const emailVal = settings.support_email || "mortgage@mortgagexperts.com.au";
@@ -110,32 +114,34 @@ export function SiteFooter({
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-0 shrink-0">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-0">
-              <div className="flex items-start gap-3 sm:px-6 lg:border-l lg:border-slate-200">
-                <MessageCircle className="w-5 h-5 text-[#10A3EB] shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Speak to an Expert</div>
-                  <a href={`tel:${phoneVal.replace(/\s+/g, "")}`} className="text-[16px] font-extrabold text-[#10A3EB] hover:underline">
-                    {phoneVal}
-                  </a>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Mon - Fri 8am - 6pm AEST</div>
+            {!shouldHideContact && (
+              <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-0">
+                <div className="flex items-start gap-3 sm:px-6 lg:border-l lg:border-slate-200">
+                  <MessageCircle className="w-5 h-5 text-[#10A3EB] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Speak to an Expert</div>
+                    <a href={`tel:${phoneVal.replace(/\s+/g, "")}`} className="text-[16px] font-extrabold text-[#10A3EB] hover:underline">
+                      {phoneVal}
+                    </a>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Mon - Fri 8am - 6pm AEST</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 sm:px-6 sm:border-l sm:border-slate-200">
+                  <Mail className="w-5 h-5 text-[#10A3EB] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Email Us</div>
+                    <a href={`mailto:${emailVal}`} className="text-[14px] sm:text-[15px] font-extrabold text-[#10A3EB] hover:underline break-all">
+                      {emailVal}
+                    </a>
+                    <div className="text-[11px] text-slate-400 mt-0.5">We reply within 24 hours</div>
+                  </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 sm:px-6 sm:border-l sm:border-slate-200">
-                <Mail className="w-5 h-5 text-[#10A3EB] shrink-0 mt-0.5" />
-                <div>
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Email Us</div>
-                  <a href={`mailto:${emailVal}`} className="text-[14px] sm:text-[15px] font-extrabold text-[#10A3EB] hover:underline break-all">
-                    {emailVal}
-                  </a>
-                  <div className="text-[11px] text-slate-400 mt-0.5">We reply within 24 hours</div>
-                </div>
-              </div>
-            </div>
+            )}
             <button
               type="button"
               onClick={openModal}
-              className="cursor-pointer border-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#10A3EB] text-white font-bold text-[13px] px-6 py-3.5 hover:bg-[#0e92d3] transition-colors shadow-md shadow-sky-200 whitespace-nowrap lg:ml-6"
+              className={`cursor-pointer border-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#10A3EB] text-white font-bold text-[13px] px-6 py-3.5 hover:bg-[#0e92d3] transition-colors shadow-md shadow-sky-200 whitespace-nowrap ${shouldHideContact ? "w-full sm:w-auto" : "lg:ml-6"}`}
             >
               Book a Free Consultation
               <ArrowRight className="w-4 h-4" />

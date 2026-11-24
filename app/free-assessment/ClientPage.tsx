@@ -560,7 +560,7 @@ export default function MortgageMatePage({ videoUrl }: { videoUrl: string }) {
       {/* ── CLIENT TESTIMONIALS ── */}
       <TestimonialSection singleRow={true} />
 
-      <SiteFooter noNavigation={true} />
+      <SiteFooter noNavigation={true} hideContactInfo={true} />
     </div>
   );
 }

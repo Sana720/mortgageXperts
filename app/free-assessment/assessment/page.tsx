@@ -119,7 +119,7 @@ export default function MortgageMateAssessmentPage() {
       {/* Render footer only when submitted & scroll is active */}
       {isSubmitted && (
         <div className="relative z-10">
-          <SiteFooter noNavigation={true} />
+          <SiteFooter noNavigation={true} hideContactInfo={true} />
         </div>
       )}
     </div>
