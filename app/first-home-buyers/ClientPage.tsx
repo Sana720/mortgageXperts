@@ -134,12 +134,12 @@ export function ClientPage({ settings }: { settings: Record<string, string> }) {
                 {/* Broker & Review Trust Badge */}
                 <div className="pt-4 border-t border-slate-200/80 flex flex-wrap items-center gap-4 sm:gap-6">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#10A3EB] shadow-sm">
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#10A3EB] shadow-sm bg-slate-100">
                       <Image
-                        src="/images/brokers/aakash.jpeg"
+                        src="/images/aakash_new.png"
                         alt="Aakash KC - Principal Mortgage Broker"
                         fill
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
                     </div>
                     <div>
