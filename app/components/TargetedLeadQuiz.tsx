@@ -263,21 +263,21 @@ const FUNNEL_CONFIG: Record<
   }
 > = {
   "first-home": {
-    badge: "🏠 First Home Loan Qualifier",
+    badge: "First Home Loan Qualifier",
     title: "Check Your First Home Borrowing Power & Grants",
     steps: FIRST_HOME_STEPS,
     resultHeadline: "Your First Home Assessment is Ready!",
     typeKey: "first_home_buyers",
   },
   investment: {
-    badge: "📈 Investment Property Loan Funnel",
+    badge: "Investment Property Loan Qualifier",
     title: "Calculate Your Investment Borrowing & Usable Equity",
     steps: INVESTMENT_STEPS,
     resultHeadline: "Your Property Investment Assessment is Ready!",
     typeKey: "investment_property",
   },
   healthcare: {
-    badge: "🩺 Healthcare Professionals Home Loan",
+    badge: "Healthcare Professionals Home Loan",
     title: "Check Your 90%–95% No-LMI Medico Benefits",
     steps: HEALTHCARE_STEPS,
     resultHeadline: "Your Medico Home Loan Assessment is Ready!",
